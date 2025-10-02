@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>E-Learning — Light Blue & Violet Theme</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Open+Sans:wght@400;500&display=swap" rel="stylesheet">
+
+  <style>
+    /* --- Reset / Base --- */
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{
+      font-family:"Open Sans",system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;
+      background:#f6fbff;color:#111;
+      -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+    }
+
+    /* --- Colors chosen --- */
+    /* light blue */  :root{ --light-blue:#6fcff6; --light-blue-dark:#3fb0e8;
+                         --violet:#9b59b6; --violet-dark:#7d3c98;
+                         --btn-green:#28a745; --text-light:#eaf8ff; }
+
+    /* --- Header --- */
+    header{
+      position:fixed;left:0;right:0;top:0;height:70px;
+      background:rgba(0,0,0,0.6);display:flex;align-items:center;justify-content:space-between;
+      padding:0 10%;z-index:1000;color:#fff;
+    }
+    .logo{
+      font-family:"Montserrat",sans-serif;font-weight:800;font-size:20px;
+      background:linear-gradient(90deg,var(--light-blue),var(--violet));
+      -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+    }
+    nav{display:flex;gap:8px;align-items:center}
+    nav a{
+      display:inline-block;padding:6px 12px;border-radius:6px;background:rgba(255,255,255,0.07);
+      color:#fff;text-decoration:none;font-weight:600;transition:all .22s;
+    }
+    nav a::after{content:"|";margin-left:8px;color:#bbb}
+    nav a:last-child::after{content:""}
+    nav a:hover{
+      color:var(--violet);background:rgba(255,255,255,0.14);
+    }
+    .join-btn{
+      background:var(--btn-green);color:#fff;padding:9px 16px;border-radius:6px;font-weight:700;text-decoration:none;
+    }
+    .join-btn:hover{background:#218838}
+
+    /* --- Hero (with static graphical lights baked into background) --- */
+    .hero{
+      height:100vh;display:flex;align-items:center;padding:0 10%;position:relative;overflow:hidden;
+      background:
+        /* static light blobs (baked) */
+        radial-gradient(circle at 22% 30%, rgba(111,207,246,0.30), transparent 50%),
+        radial-gradient(circle at 72% 60%, rgba(155,89,182,0.28), transparent 50%),
+        linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.70)),
+        url("https://img.freepik.com/free-photo/elearning-education-online-internet-technology_53876-124212.jpg") no-repeat center/cover;
+    }
+    .hero-content{position:relative;z-index:2;max-width:680px;color:#fff}
+    .tagline{
+      display:inline-block;margin-bottom:10px;font-weight:700;letter-spacing:1px;
+      background:linear-gradient(90deg,var(--light-blue),var(--violet));
+      -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+    }
+    .hero-title{
+      font-family:"Montserrat",sans-serif;font-size:48px;line-height:1.1;margin:8px 0 18px;
+      background:linear-gradient(90deg,var(--light-blue),var(--violet));
+      -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+      font-weight:800;
+    }
+    .hero-desc{color:rgba(230,233,238,0.95);max-width:58ch;font-size:16px;margin-bottom:20px;font-weight:500}
+
+    .hero-buttons{display:flex;gap:12px;flex-wrap:wrap}
+    .btn{
+      display:inline-block;padding:12px 26px;border-radius:8px;font-weight:700;text-decoration:none;
+    }
+    .btn-primary{background:var(--light-blue);color:#012033}
+    .btn-primary:hover{background:var(--light-blue-dark)}
+    .btn-secondary{background:var(--violet);color:#fff}
+    .btn-secondary:hover{background:var(--violet-dark)}
+
+    /* --- Features (odd=light blue, even=violet) --- */
+    .features{
+      display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;padding:64px 10%;
+      margin-top:0;background:transparent;
+    }
+    .feature-box{
+      border-radius:12px;padding:30px 18px;text-align:center;color:#fff;transition:transform .25s,box-shadow .25s;
+    }
+    .feature-box:nth-child(odd){background:var(--light-blue);box-shadow:0 12px 30px rgba(63,176,232,0.08)}
+    .feature-box:nth-child(even){background:var(--violet);box-shadow:0 12px 30px rgba(125,60,152,0.08)}
+    .feature-box i{font-size:34px;margin-bottom:12px;display:inline-block}
+    .feature-box h3{font-family:"Montserrat",sans-serif;font-size:18px;margin-bottom:8px}
+    .feature-box p{font-size:14px;color:rgba(255,255,255,0.95)}
+    .feature-box:hover{transform:translateY(-8px);box-shadow:0 26px 60px rgba(10,20,40,0.10)}
+
+    /* --- Big E-Learning Section (static graphical lights baked into background) --- */
+    .elearning-section{
+      position:relative;height:420px;display:flex;align-items:center;justify-content:center;text-align:center;
+      background:
+        /* static baked lights: soft light-blue + violet */
+        radial-gradient(circle at 18% 35%, rgba(111,207,246,0.25), transparent 55%),
+        radial-gradient(circle at 82% 70%, rgba(155,89,182,0.22), transparent 55%),
+        linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.65)),
+        url("https://img.freepik.com/free-photo/online-education-concept_23-2148899280.jpg") no-repeat center/cover;
+      overflow:hidden;color:#fff;
+      padding:0 6%;
+    }
+    .elearning-section::before{content:"";position:absolute;inset:0;background:rgba(0,0,0,0.35);z-index:1}
+    .elearning-content{position:relative;z-index:2;max-width:1000px}
+    .elearning-content h1{
+      font-size:80px;font-family:"Montserrat",sans-serif;font-weight:900;letter-spacing:6px;
+      margin-bottom:18px;
+      background:linear-gradient(90deg,var(--light-blue),var(--violet));
+      -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+    }
+    .elearning-content p{font-size:18px;color:rgba(230,235,240,0.95);line-height:1.6;max-width:900px;margin:0 auto}
+
+    /* --- Responsive --- */
+    @media (max-width:900px){
+      .hero-title{font-size:40px}
+      .elearning-content h1{font-size:48px}
+      header{padding:0 6%}
+    }
+    @media (max-width:640px){
+      nav{display:none}
+      .hero{padding:0 6%}
+      .hero-title{font-size:30px}
+      .elearning-content h1{font-size:32px}
+      .features{padding:40px 6%}
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="logo">eLEARNING</div>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#courses">Courses</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="join-btn" href="#join">Join Now</a>
+  </header>
+
+  <!-- Hero -->
+  <main>
+    <section id="home" class="hero" aria-label="Hero — study on laptop">
+      <div class="hero-content">
+        <div class="tagline">BEST ONLINE COURSES</div>
+        <h2 class="hero-title">Study Smarter<br />With Online Learning</h2>
+        <p class="hero-desc">
+          Access your syllabus, interactive lessons, and progress tracking from your laptop — anytime, anywhere.
+          Join live classes, watch recorded lessons, and practice with smart quizzes.
+        </p>
+        <div class="hero-buttons">
+          <a class="btn btn-primary" href="#features">Read More</a>
+          <a class="btn btn-secondary" href="#join">Join Now</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features" class="features" aria-label="Features">
+      <div class="feature-box">
+        <i class="fas fa-book"></i>
+        <h3>Course Materials</h3>
+        <p>Downloadable notes, video lessons and exercises for every topic.</p>
+      </div>
+      <div class="feature-box">
+        <i class="fas fa-file-alt"></i>
+        <h3>Periodic Tests</h3>
+        <p>Timed quizzes with instant feedback and analytics to track progress.</p>
+      </div>
+      <div class="feature-box">
+        <i class="fas fa-chalkboard-teacher"></i>
+        <h3>Expert Faculty</h3>
+        <p>Recorded lessons and live doubt-clearing sessions from top tutors.</p>
+      </div>
+      <div class="feature-box">
+        <i class="fas fa-user-check"></i>
+        <h3>Student Tracking</h3>
+        <p>Personalized performance dashboard and recommendations.</p>
+      </div>
+    </section>
+
+    <!-- E-Learning Big Section -->
+    <section class="elearning-section" aria-label="About e-learning">
+      <div class="elearning-content">
+        <h1>E-LEARNING</h1>
+        <p>
+          Learn anytime, anywhere. Our E-learning platform brings interactive lessons,
+          real-time progress tracking, and expert guidance right to your screen.
+          Learn with peers, access curated content, and track your growth step-by-step.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- FontAwesome script (for icons) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/js/all.min.js"></script>
+</body>
+</html>
+
+
